@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.1.0",
+  "last_verified_at": "2026-12-19",
+  "tax_rate": 0.1,
+  "channels": [
+    {
+      "id": "rakuten_ganbare_2027",
+      "name": "楽天市場（がんばれ！プラン・2027/2改定後）",
+      "short_name": "楽天 がんばれ！",
+      "category": "mall",
+      "effective_date": "2027-02-01",
+      "monthly_fixed_jpy": 34000,
+      "fixed_tax_type": "excl",
+      "initial_fee_jpy": 60000,
+      "calc_type": "rakuten_ganbare",
+      "point_rate": 0.01,
+      "security_rate": 0.001,
+      "aff_rate": 0.03,
+      "affiliate": {
+        "enabled": false,
+        "label": "公式出店案内を確認",
+        "official_url": "https://www.rakuten.co.jp/ec/plan/",
+        "affiliate_url": ""
+      },
+      "notes": "2027年2月1日より月額25,000円→34,000円（税別）。2027年1月よりCSV一括編集（旧1万円）無料化。R-Messeは無料期間中として0円計上。"
+    },
+    {
+      "id": "rakuten_std_2027",
+      "name": "楽天市場（スタンダードプラン・2027/2改定後）",
+      "short_name": "楽天 スタンダード",
+      "category": "mall",
+      "effective_date": "2027-02-01",
+      "monthly_fixed_jpy": 90000,
+      "fixed_tax_type": "excl",
+      "initial_fee_jpy": 60000,
+      "calc_type": "rakuten_std",
+      "point_rate": 0.01,
+      "security_rate": 0.001,
+      "aff_rate": 0.03,
+      "affiliate": {
+        "enabled": false,
+        "label": "公式出店案内を確認",
+        "official_url": "https://www.rakuten.co.jp/ec/plan/",
+        "affiliate_url": ""
+      },
+      "notes": "2027年2月1日より月額65,000円→90,000円（税別）。システム利用料は平均バスケット単価7,000円以下の基準テーブルで試算。"
+    },
+    {
+      "id": "yahoo_shopping_2026",
+      "name": "Yahoo!ショッピング（2026/9有償化後）",
+      "short_name": "Yahoo!ショッピング",
+      "category": "mall",
+      "effective_date": "2026-09-01",
+      "monthly_fixed_jpy": 10000,
+      "fixed_tax_type": "excl",
+      "initial_fee_jpy": 0,
+      "calc_type": "yahoo_2026",
+      "royalty_rate": 0.025,
+      "payment_rate": 0.03,
+      "point_rate": 0.01,
+      "aff_reward_rate": 0.03,
+      "aff_fee_multiplier": 1.3,
+      "affiliate": {
+        "enabled": false,
+        "label": "公式料金を確認",
+        "official_url": "https://business-ec.yahoo.co.jp/shopping/cost/",
+        "affiliate_url": ""
+      },
+      "notes": "2026年9月より月額10,000円（税別）＋売上ロイヤリティ2.5%（旧キャンペーン原資1.5%廃止）。決済3.0%基準。LINEタブ経由料金は公式上2027年3月まで無料。"
+    },
+    {
+      "id": "amazon_pro_2026",
+      "name": "Amazon（大口出品・2026/4改定後）",
+      "short_name": "Amazon 大口",
+      "category": "mall",
+      "effective_date": "2026-04-01",
+      "monthly_fixed_jpy": 4900,
+      "fixed_tax_type": "excl",
+      "initial_fee_jpy": 0,
+      "calc_type": "amazon_pro",
+      "affiliate": {
+        "enabled": false,
+        "label": "Amazon出品料金を確認",
+        "official_url": "https://sell.amazon.co.jp/pricing",
+        "affiliate_url": ""
+      },
+      "notes": "750円以下5%、750円超はカテゴリ別8.4%〜15.4%（最低30円/点・税別・別途消費税10%）。月49点以下は小口（100円/点）が有利。"
+    },
+    {
+      "id": "shopify_basic_yr",
+      "name": "Shopify Basic（年払い・Shopifyペイメント）",
+      "short_name": "Shopify Basic",
+      "category": "cart",
+      "effective_date": "2026-12-01",
+      "monthly_fixed_jpy": 3650,
+      "fixed_tax_type": "incl",
+      "initial_fee_jpy": 0,
+      "calc_type": "flat_cart",
+      "service_rate": 0.0,
+      "payment_rate": 0.0355,
+      "per_order_fee_jpy": 0,
+      "transfer_fee_jpy": 0,
+      "affiliate": {
+        "enabled": true,
+        "asp": "Shopify公式(Impact)",
+        "label": "Shopify公式を見る",
+        "pr_label": "Shopifyを無料体験する（PR）",
+        "official_url": "https://www.shopify.com/jp/pricing",
+        "affiliate_url": ""
+      },
+      "notes": "月払いは4,850円。国内カード3.55%、振込手数料無料。3日間無料＋最初の3ヶ月月額150円（2026年12月時点）。"
+    },
+    {
+      "id": "colorme_reg_2026",
+      "name": "カラーミーショップ レギュラー（2026/11改定後）",
+      "short_name": "カラーミー レギュラー",
+      "category": "cart",
+      "effective_date": "2026-11-01",
+      "monthly_fixed_jpy": 5940,
+      "fixed_tax_type": "incl",
+      "initial_fee_jpy": 3300,
+      "calc_type": "flat_cart",
+      "service_rate": 0.0,
+      "payment_rate": 0.034,
+      "per_order_fee_jpy": 0,
+      "transfer_fee_jpy": 0,
+      "affiliate": {
+        "enabled": true,
+        "asp": "A8.net/バリューコマース",
+        "label": "カラーミー公式を見る",
+        "pr_label": "カラーミーショップ詳細を見る（PR）",
+        "official_url": "https://shop-pro.jp/plans/",
+        "affiliate_url": ""
+      },
+      "notes": "2026年11月より月額4,950円→5,940円（税込）。カード決済3.4%〜（カラーミーペイメント基準）。"
+    },
+    {
+      "id": "stores_std_2027",
+      "name": "STORES スタンダード（年契約・2027/2改定後）",
+      "short_name": "STORES スタンダード",
+      "category": "cart",
+      "effective_date": "2027-02-01",
+      "monthly_fixed_jpy": 4950,
+      "fixed_tax_type": "incl",
+      "initial_fee_jpy": 0,
+      "calc_type": "flat_cart",
+      "service_rate": 0.0,
+      "payment_rate": 0.036,
+      "per_order_fee_jpy": 0,
+      "transfer_fee_jpy": 275,
+      "affiliate": {
+        "enabled": true,
+        "asp": "国内ASP",
+        "label": "STORES公式を見る",
+        "pr_label": "STORES詳細を見る（PR）",
+        "official_url": "https://stores.fun/ec/pricing",
+        "affiliate_url": ""
+      },
+      "notes": "2027年2月1日以降の更新から年契約3,300円→4,950円、月契約3,960円→6,930円（税込）。振込手数料275円。"
+    },
+    {
+      "id": "stores_free_2026",
+      "name": "STORES フリー（2026/12改定後）",
+      "short_name": "STORES フリー",
+      "category": "cart",
+      "effective_date": "2026-12-01",
+      "monthly_fixed_jpy": 0,
+      "fixed_tax_type": "incl",
+      "initial_fee_jpy": 0,
+      "calc_type": "flat_cart",
+      "service_rate": 0.0,
+      "payment_rate": 0.055,
+      "per_order_fee_jpy": 40,
+      "transfer_fee_jpy": 275,
+      "affiliate": {
+        "enabled": true,
+        "asp": "国内ASP",
+        "label": "STORES公式を見る",
+        "pr_label": "STORESを無料で試す（PR）",
+        "official_url": "https://stores.fun/ec/pricing",
+        "affiliate_url": ""
+      },
+      "notes": "2026年12月1日より決済手数料5.5%＋40円/件。振込手数料275円。"
+    },
+    {
+      "id": "makeshop_prem_yr",
+      "name": "makeshop プレミアム（12ヶ月契約＋決済月額込）",
+      "short_name": "makeshop プレミアム",
+      "category": "cart",
+      "effective_date": "2026-12-01",
+      "monthly_fixed_jpy": 13750,
+      "fixed_tax_type": "incl",
+      "initial_fee_jpy": 11000,
+      "calc_type": "flat_cart",
+      "service_rate": 0.0,
+      "payment_rate": 0.0319,
+      "per_order_fee_jpy": 0,
+      "transfer_fee_jpy": 0,
+      "affiliate": {
+        "enabled": true,
+        "asp": "A8.net/バリューコマース",
+        "label": "makeshop公式を見る",
+        "pr_label": "makeshop詳細を見る（PR）",
+        "official_url": "https://www.makeshop.jp/main/plan/",
+        "affiliate_url": ""
+      },
+      "notes": "12ヶ月契約12,100円＋makeshopペイメント月額1,650円＝13,750円（税込）。1ヶ月契約時は合計15,400円。"
+    },
+    {
+      "id": "base_growth_yr",
+      "name": "BASE グロース（年払い）",
+      "short_name": "BASE グロース",
+      "category": "cart",
+      "effective_date": "2026-12-01",
+      "monthly_fixed_jpy": 16580,
+      "fixed_tax_type": "incl",
+      "initial_fee_jpy": 0,
+      "calc_type": "flat_cart",
+      "service_rate": 0.0,
+      "payment_rate": 0.029,
+      "per_order_fee_jpy": 0,
+      "transfer_fee_jpy": 250,
+      "affiliate": {
+        "enabled": true,
+        "asp": "A8.net/バリューコマース",
+        "label": "BASE公式を見る",
+        "pr_label": "BASE詳細を見る（PR）",
+        "official_url": "https://thebase.com/price",
+        "affiliate_url": ""
+      },
+      "notes": "月払いは19,980円。通常注文の決済手数料2.9%のみ（PAY IDアプリ経由注文は別体系）。"
+    },
+    {
+      "id": "base_std",
+      "name": "BASE スタンダード",
+      "short_name": "BASE スタンダード",
+      "category": "cart",
+      "effective_date": "2026-12-01",
+      "monthly_fixed_jpy": 0,
+      "fixed_tax_type": "incl",
+      "initial_fee_jpy": 0,
+      "calc_type": "flat_cart",
+      "service_rate": 0.03,
+      "payment_rate": 0.036,
+      "per_order_fee_jpy": 40,
+      "transfer_fee_jpy": 250,
+      "affiliate": {
+        "enabled": true,
+        "asp": "A8.net/バリューコマース",
+        "label": "BASE公式を見る",
+        "pr_label": "BASEを無料で始める（PR）",
+        "official_url": "https://thebase.com/price",
+        "affiliate_url": ""
+      },
+      "notes": "決済3.6%＋40円＋サービス利用料3.0%＝合計6.6%＋40円/件。2万円未満の振込申請は事務手数料500円追加。"
+    }
+  ],
+  "amazon_categories": [
+    {
+      "id": "electronics",
+      "label": "PC・周辺機器 / 家電（8.4%）",
+      "under_750": 0.05,
+      "under_1500": 0.084,
+      "over_1500": 0.084
+    },
+    {
+      "id": "sports_hobby",
+      "label": "スポーツ / おもちゃ・ホビー（10.4%）",
+      "under_750": 0.05,
+      "under_1500": 0.104,
+      "over_1500": 0.104
+    },
+    {
+      "id": "food_beauty",
+      "label": "食品・飲料 / ビューティ（8.4%〜10.4%）",
+      "under_750": 0.05,
+      "under_1500": 0.084,
+      "over_1500": 0.104
+    },
+    {
+      "id": "pet_baby",
+      "label": "ペット / ベビー用品（8.4%〜15.4%）",
+      "under_750": 0.05,
+      "under_1500": 0.084,
+      "over_1500": 0.154
+    },
+    {
+      "id": "home_diy",
+      "label": "ホーム＆キッチン / DIY / 文具（15.4%）",
+      "under_750": 0.05,
+      "under_1500": 0.154,
+      "over_1500": 0.154
+    }
+  ],
+  "logistics": {
+    "assumptions_note": "自社発送単価・体積・倉庫納品費、およびオープンロジ80/100サイズ単価はモデル仮定値です。実導入時は各社の公式見積で確認してください。",
+    "sizes": {
+      "small": {
+        "label": "小型（ポスト便・ネコポス）",
+        "fba_over1000": 288,
+        "fba_under1000": 222,
+        "rsl_excl": 272,
+        "stockcrew_excl": 260,
+        "openlogi_excl": 395,
+        "openlogi_is_est": false,
+        "volume_cm3": 900,
+        "self_ship_incl": 380
+      },
+      "size60": {
+        "label": "宅配便 60サイズ（標準）",
+        "fba_over1000": 430,
+        "fba_under1000": 391,
+        "rsl_excl": 534,
+        "stockcrew_excl": 530,
+        "openlogi_excl": 750,
+        "openlogi_is_est": false,
+        "volume_cm3": 6000,
+        "self_ship_incl": 650
+      },
+      "size80": {
+        "label": "宅配便 80サイズ",
+        "fba_over1000": 472,
+        "fba_under1000": 427,
+        "rsl_excl": 626,
+        "stockcrew_excl": 620,
+        "openlogi_excl": 900,
+        "openlogi_is_est": true,
+        "volume_cm3": 12000,
+        "self_ship_incl": 820
+      },
+      "size100": {
+        "label": "宅配便 100サイズ",
+        "fba_over1000": 532,
+        "fba_under1000": 466,
+        "rsl_excl": 734,
+        "stockcrew_excl": 730,
+        "openlogi_excl": 1100,
+        "openlogi_is_est": true,
+        "volume_cm3": 24000,
+        "self_ship_incl": 1020
+      }
+    },
+    "fba_storage_per_1000cm3": {
+      "normal": 5.676,
+      "peak_q4": 10.087
+    },
+    "self_packing_and_labor_incl": 310,
+    "inbound_shipping_est_incl": 30
+  },
+  "kit_cta": {
+    "title": "多モールEC採算＆物流・景表法 実務OSキット（全5タブExcel/スプレッドシート＋運用PDF）",
+    "price_jpy": 5980,
+    "stores_url": "https://ecjitsumuosrabo.stores.jp/",
+    "booth_url": "",
+    "note_entry_url": "https://note.com/ecjitsumuosrabo"
+  }
+}

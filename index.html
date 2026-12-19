@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多モールEC＆自社カート4販路・損益分岐 比較診断シミュレーター【2026年Yahoo!有償化・2027年楽天値上げ対応】</title>
+  <meta name="description" content="2026年9月のYahoo!ショッピング有償化・2027年2月の楽天市場基本出店料約4割値上げ・STORES/カラーミー改定に完全対応。月商と注文単価から4販路11プランの手数料とFBA/RSL/3PL＋OMSの損益分岐点を一発試算。">
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- SEO / AIO / LLMO用 構造化データ (Schema.org WebApplication + FAQPage) -->
+  <!-- ※公開後、url をご自身のCloudflare Pagesまたは独自ドメインURLへ書き換えてください -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "多モールEC＆自社カート4販路・損益分岐 比較診断シミュレーター",
+        "url": "https://ec-profit-simulator.pages.dev/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ja",
+        "dateModified": "2026-12-19",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "description": "楽天市場（2027年2月改定）・Yahoo!ショッピング（2026年9月有償化）・Amazon・主要自社ECカートおよび物流代行（FBA・RSL・STOCKCREW・オープンロジ）・OMSの月間総コストを最新一次情報で横断試算する無料Web診断ツール。"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2027年2月の楽天市場値上げで基本出店料はいくらになりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2027年2月1日以降、がんばれ！プランは月額25,000円から34,000円（+36.0%）、スタンダードプランは65,000円から90,000円（+38.5%）、メガショッププランは130,000円から181,000円（+39.2%、いずれも税別）に改定されます。なお2027年1月からCSV商品一括編集（旧月額10,000円）が無料化されます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2026年9月のYahoo!ショッピング有償化で負担はどう変わりましたか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026年9月より月額システム利用料10,000円（税別）と売上ロイヤリティ2.5%が新設されました。一方、従来の必須キャンペーン原資負担1.5%が廃止されたため、実質負担増の目安は月1万円＋売上の約1%です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "物流代行とOMSは月何件の出荷から自社発送より安くなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "60サイズ標準商品で梱包人件費（1件10分・時給1,500円換算で250円）を含めた自社発送単価を960円と置いた場合、月間50件の段階からAmazon FBAやSTOCKCREW＋ネクストエンジン等の外部委託が総単価で下回ります。月500件以上かつ楽天受注比率が高い店舗では、楽天受注分のOMS従量課金が免除される楽天RSL＋BOSSが優位になりやすい構造です。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- 景品表示法（ステマ規制）準拠 PR表記バー -->
+  <div class="pr-banner" role="note">
+    <strong>【PR・広告表記】</strong>本サイトはアフィリエイト広告（Shopify公式プログラムおよび国内ASP各社）および自社デジタル商品の紹介リンクを含みます。料金計算ロジックは2026年12月時点の各社公式公開情報に基づき中立に算出しています。
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="badge">2026年9月Yahoo!有償化・2027年2月楽天値上げ完全対応</p>
+      <h1>多モールEC＆自社カート 4販路・物流 損益分岐シミュレーター</h1>
+      <p class="subtitle">月商・注文単価・出荷サイズを入れるだけで、楽天市場・Yahoo!・Amazon・主要自社ECカート全11プランと物流＋OMSの「実質手残り」を1秒で横断比較します。</p>
+      <p class="meta-info">一次情報最終確認日：<span id="last-verified">読み込み中...</span> ｜ 算出基準：消費税10%込み総額 ｜ 運営：EC実務OSラボ</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 入力フォームセクション -->
+    <section class="card input-section" aria-labelledby="input-heading">
+      <h2 id="input-heading">1. 店舗条件を入力（リアルタイム再計算）</h2>
+      <div class="input-grid">
+        <div class="field">
+          <label for="monthly-sales">想定月商（税込・円）</label>
+          <input type="number" id="monthly-sales" value="1000000" min="50000" step="50000">
+          <div class="preset-btns">
+            <button type="button" class="preset" data-sales="300000">30万円</button>
+            <button type="button" class="preset" data-sales="500000">50万円</button>
+            <button type="button" class="preset" data-sales="1000000">100万円</button>
+            <button type="button" class="preset" data-sales="3000000">300万円</button>
+            <button type="button" class="preset" data-sales="5000000">500万円</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="avg-order">平均注文単価（税込・円）</label>
+          <input type="number" id="avg-order" value="5000" min="500" step="500">
+          <small>算出される月間注文数：<strong id="calc-orders">200</strong> 件/月</small>
+        </div>
+
+        <div class="field">
+          <label for="gross-margin">商品粗利率（仕入原価差引後・%）</label>
+          <input type="number" id="gross-margin" value="45" min="5" max="95" step="1">
+          <small>販路手数料・物流費を差し引く前の粗利率</small>
+        </div>
+
+        <div class="field">
+          <label for="amazon-cat">Amazon該当カテゴリー</label>
+          <select id="amazon-cat"></select>
+        </div>
+
+        <div class="field">
+          <label for="pkg-size">主力商品の梱包サイズ</label>
+          <select id="pkg-size"></select>
+        </div>
+
+        <div class="field">
+          <label for="season-mode">FBA保管シーズン判定</label>
+          <select id="season-mode">
+            <option value="normal">通常期（1〜9月：5.676円/1,000cm³）</option>
+            <option value="peak_q4">年末繁忙期（10〜12月：10.087円/1,000cm³・約1.8倍）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rakuten-ratio">多モール時の楽天受注比率（%）<small>※BOSS無料枠計算用</small></label>
+          <input type="number" id="rakuten-ratio" value="50" min="0" max="100" step="10">
+        </div>
+
+        <div class="field">
+          <label for="mobile-ratio">楽天モバイル売上比率（%）</label>
+          <input type="number" id="mobile-ratio" value="75" min="0" max="100" step="5">
+        </div>
+      </div>
+    </section>
+
+    <!-- 診断サマリーカード -->
+    <section class="summary-grid" aria-label="診断結論サマリー">
+      <div class="summary-card highlight-blue">
+        <span class="summary-label">自社ECカート最安プラン</span>
+        <strong class="summary-value" id="best-cart-name">-</strong>
+        <p class="summary-sub" id="best-cart-detail">-</p>
+      </div>
+      <div class="summary-card highlight-red">
+        <span class="summary-label">3大モール最安プラン</span>
+        <strong class="summary-value" id="best-mall-name">-</strong>
+        <p class="summary-sub" id="best-mall-detail">-</p>
+      </div>
+      <div class="summary-card highlight-teal">
+        <span class="summary-label">自社EC移行による年間削減額（対楽天）</span>
+        <strong class="summary-value" id="annual-saving">-</strong>
+        <p class="summary-sub" id="saving-detail">-</p>
+      </div>
+    </section>
+
+    <!-- 4販路11プラン比較表＋バー可視化 -->
+    <section class="card" aria-labelledby="channel-heading">
+      <h2 id="channel-heading">2. 4販路・全11プラン 月間総コスト＆実質手残り比較（税込）</h2>
+      <p class="section-note">※固定費・売上連動手数料・決済手数料・振込手数料を税込合算。楽天モバイル比率・アフィリ経由比率（楽天15%・Yahoo!20%）を織り込んだ標準試算です。</p>
+      <div class="table-wrap">
+        <table id="channel-table">
+          <thead>
+            <tr>
+              <th>販路・プラン</th>
+              <th class="num">固定費(税込)</th>
+              <th class="num">変動費(税込)</th>
+              <th class="num">月間総コスト</th>
+              <th class="num">売上比率</th>
+              <th class="num">販路後粗利(物流前)</th>
+              <th>詳細・申込</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 物流＆OMS損益分岐比較 -->
+    <section class="card" aria-labelledby="logistics-heading">
+      <h2 id="logistics-heading">3. 物流代行（FBA・RSL・3PL）＋OMS 損益分岐比較</h2>
+      <p class="section-note" id="logistics-verdict">月間出荷件数に応じた1件あたり総単価（配送＋梱包資材＋30日保管＋OMS利用料、税込）を比較しています。</p>
+      <div class="table-wrap">
+        <table id="logistics-table">
+          <thead>
+            <tr>
+              <th>物流＋OMS構成</th>
+              <th class="num">1出荷あたり総単価</th>
+              <th class="num">月間総物流＋OMS費</th>
+              <th class="num">自社発送比の月間差額</th>
+              <th>実務上の適用条件・強み</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- フェーズ1実務OSキット クロスセル導線 -->
+    <section class="card kit-cta-box" aria-labelledby="kit-heading">
+      <div class="kit-badge">自社SKU全50点＆景表法エビデンス台帳まで一括管理したい方へ</div>
+      <h2 id="kit-heading">『多モールEC採算＆物流・景表法 実務OSキット』</h2>
+      <p>本シミュレーターの計算エンジンに加え、<strong>最大50SKUの個別原価・利益管理Excel／Googleスプレッドシート</strong>、楽天スーパーSALE前の違反点数リスクを防ぐ<strong>景品表示法・二重価格表示8週間ルール自動判定台帳</strong>、自社EC移行チェックリストを1パッケージ化しました。</p>
+      <div class="cta-actions">
+        <a id="cta-stores" href="https://ecjitsumuosrabo.stores.jp/" class="btn btn-primary" target="_blank" rel="noopener">STORESで実務OSキットを見る（5,980円）</a>
+        <a id="cta-booth" href="#" class="btn btn-secondary" target="_blank" rel="noopener" hidden>BOOTH版を見る（5,980円）</a>
+        <a id="cta-note" href="https://note.com/ecjitsumuosrabo" class="btn btn-outline" target="_blank" rel="noopener">解説記事・noteを確認する</a>
+      </div>
+    </section>
+
+    <!-- FAQ（AIO / SEO向け構造化テキスト） -->
+    <section class="card faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">よくある質問・計算前提と免責事項</h2>
+      <details open>
+        <summary>楽天市場のシステム利用料・楽天ペイ利用料はどう計算していますか？</summary>
+        <p>楽天市場の仕様通り、PC経由売上とモバイル経由売上を別個に段階累進計算し、楽天ペイ利用料は税込決済高に対する段階料率（平均単価7,000円以下基準）を適用しています。スタンダード・メガショップの正確な料率は平均バスケット単価帯により一部変動するため、最終契約前に楽天RMS・公式見積をご確認ください。</p>
+      </details>
+      <details>
+        <summary>2026〜2027年の主な料金改定はすべて反映されていますか？</summary>
+        <p>はい。2026年4月のAmazonカテゴリ手数料改定、2026年9月のYahoo!ショッピング有償化（月額10,000円＋売上ロイヤリティ2.5%）、2026年11月のカラーミーショップ改定、2026年12月のSTORESフリー改定、2027年2月の楽天市場・STORESスタンダード値上げをすべて反映しています。</p>
+      </details>
+      <details>
+        <summary>データ取得・免責について（著作権・利用規約配慮）</summary>
+        <p>本ツールは各社公式サイトで公開されている客観的な料金数値のみを一次確認のうえ構造化しています。本ツールの試算結果は意思決定の参考値であり、実際の請求額・法適合性（景品表示法・税務等）を保証するものではありません。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 EC実務OSラボ ｜ <a href="./privacy.html">プライバシーポリシー・外部送信規律・運営者情報</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
