@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ec-profit-simulator-el2.pages.dev/sitemap.xml

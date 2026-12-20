@@ -1,0 +1,17 @@
+{
+  "_comment": "ASPやShopify公式（Impact）で取得したアフィリエイトURLをここへ貼るだけで自動的にPRリンク（rel=sponsored）へ切り替わります。空欄のままのサービスは安全に各社公式ページへリンクされます。",
+  "channels": {
+    "shopify_basic_yr": "https://shopify.pxf.io/VOEyNj",
+    "colorme_reg_2026": "",
+    "stores_std_2027": "",
+    "stores_free_2026": "",
+    "makeshop_prem_yr": "",
+    "base_growth_yr": "",
+    "base_std": ""
+  },
+  "logistics": {
+    "sc_ne": "",
+    "sc_ll": "",
+    "ol_ne": ""
+  }
+}

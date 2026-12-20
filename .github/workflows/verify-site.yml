@@ -1,0 +1,33 @@
+name: Validate & Verify Live Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run static site validation
+        run: node scripts/validate_site.mjs
+
+      - name: Wait for Cloudflare Pages deployment
+        if: github.event_name == 'push'
+        run: sleep 45
+
+      - name: Smoke test live site & JSON endpoints
+        run: |
+          curl -fsSL "https://ec-profit-simulator-el2.pages.dev/" | grep -q "EC実務OSラボ"
+          curl -fsSL "https://ec-profit-simulator-el2.pages.dev/data/pricing-master.json" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); if(d.channels.length!==11) process.exit(1); console.log('Live JSON OK:', d.schema_version);"
+          curl -fsSL "https://ec-profit-simulator-el2.pages.dev/data/affiliate-links.json" | node -e "JSON.parse(require('fs').readFileSync(0,'utf8')); console.log('Affiliate JSON OK');"
+          curl -fsSL "https://ec-profit-simulator-el2.pages.dev/ogp.png" -o /dev/null
+          echo "✅ Live site smoke test passed!"

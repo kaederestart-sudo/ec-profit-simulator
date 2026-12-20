@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.1.0",
-  "last_verified_at": "2026-12-19",
+  "schema_version": "3.0.0",
+  "last_verified_at": "2026-12-21",
   "tax_rate": 0.1,
   "channels": [
     {
@@ -106,7 +106,7 @@
         "label": "Shopify公式を見る",
         "pr_label": "Shopifyを無料体験する（PR）",
         "official_url": "https://www.shopify.com/jp/pricing",
-        "affiliate_url": "https://shopify.pxf.io/VOEyNj"
+        "affiliate_url": ""
       },
       "notes": "月払いは4,850円。国内カード3.55%、振込手数料無料。3日間無料＋最初の3ヶ月月額150円（2026年12月時点）。"
     },
@@ -352,6 +352,53 @@
     "price_jpy": 5980,
     "stores_url": "https://ecjitsumuosrabo.stores.jp/",
     "booth_url": "",
-    "note_entry_url": "https://note.com/ecjitsumuosrabo"
+    "note_entry_url": "https://note.com/ecjitsumuosrabo",
+    "note_article_url": "https://note.com/ecjitsumuosrabo/n/n29aabace02cc"
+  },
+  "logistics_partners": {
+    "fba": {
+      "enabled": false,
+      "label": "FBA公式を確認",
+      "pr_label": "Amazon FBA詳細（PR）",
+      "official_url": "https://sell.amazon.co.jp/fulfill/fulfillment-by-amazon",
+      "affiliate_url": ""
+    },
+    "rsl": {
+      "enabled": false,
+      "label": "楽天RSL公式",
+      "pr_label": "楽天RSL詳細（PR）",
+      "official_url": "https://logistics.rakuten.co.jp/",
+      "affiliate_url": ""
+    },
+    "sc_ne": {
+      "enabled": true,
+      "asp": "ネクストエンジン紹介/ASP",
+      "label": "ネクストエンジン公式",
+      "pr_label": "ネクストエンジン無料体験（PR）",
+      "official_url": "https://next-engine.net/",
+      "affiliate_url": ""
+    },
+    "sc_ll": {
+      "enabled": true,
+      "asp": "LOGILESSパートナー",
+      "label": "LOGILESS公式",
+      "pr_label": "LOGILESS詳細を見る（PR）",
+      "official_url": "https://www.logiless.com/",
+      "affiliate_url": ""
+    },
+    "ol_ne": {
+      "enabled": true,
+      "asp": "オープンロジパートナー",
+      "label": "オープンロジ公式",
+      "pr_label": "オープンロジ詳細（PR）",
+      "official_url": "https://service.openlogi.com/",
+      "affiliate_url": ""
+    },
+    "self": {
+      "enabled": false,
+      "label": "-",
+      "official_url": "",
+      "affiliate_url": ""
+    }
   }
 }
